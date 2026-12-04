@@ -17,9 +17,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Main implements ModInitializer {
 	public static final String MOD_ID = "wood-floor-justfatlard";
+	private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	// Helper to create block settings with registry key
 	private static BlockBehaviour.Properties createSettings(String name) {
@@ -208,6 +211,6 @@ public class Main implements ModInitializer {
 			.build();
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, tabKey, woodFloorGroup);
 
-		System.out.println("[wood-floor] Loaded wood-floor (server-side with Pandorical)");
+		LOGGER.info("Loaded wood-floor (server-side with Pandorical)");
 	}
 }
