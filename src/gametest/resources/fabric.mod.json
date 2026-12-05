@@ -2,13 +2,14 @@
 	"schemaVersion": 1,
 	"id": "wood-floor-gametest",
 	"version": "1.0.0",
-	"name": "Wood Floor smoke test",
-	"description": "Loads the mod, joins a world, and fails if anything on the way threw.",
+	"name": "Wood Floor game tests",
+	"description": "Loads the mod, joins a world, and checks the floors burn as their woods do.",
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
 		"fabric-client-gametest": [
-			"justfatlard.wood_floor.gametest.SmokeTest"
+			"justfatlard.wood_floor.gametest.SmokeTest",
+			"justfatlard.wood_floor.gametest.NetherFloorsDoNotBurn"
 		]
 	},
 	"depends": {
