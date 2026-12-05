@@ -29,6 +29,15 @@ public class Main implements ModInitializer {
 		return name.startsWith("crimson") || name.startsWith("warped");
 	}
 
+	/** The sound of the wood each floor is cut from, as vanilla gives its planks, stems and logs. */
+	private static SoundType soundOf(String name) {
+		if (name.contains("stem_top")) return SoundType.STEM;
+		if (isNetherWood(name)) return SoundType.NETHER_WOOD;
+		if (name.startsWith("cherry")) return SoundType.CHERRY_WOOD;
+		if (name.startsWith("bamboo")) return SoundType.BAMBOO_WOOD;
+		return SoundType.WOOD;
+	}
+
 	// Helper to create block settings with registry key
 	private static BlockBehaviour.Properties createSettings(String name) {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, name));
@@ -46,7 +55,7 @@ public class Main implements ModInitializer {
 			// are wrong for something you have laid down and nailed.
 			.forceSolidOn()
 			.strength(2.0f, 3.0f)
-			.sound(SoundType.WOOD);
+			.sound(soundOf(name));
 		// Lava lights wood that burns, as it does the overworld planks; the nether woods it does not.
 		return isNetherWood(name) ? properties : properties.ignitedByLava();
 	}
