@@ -24,10 +24,15 @@ public class Main implements ModInitializer {
 	public static final String MOD_ID = "wood-floor-justfatlard";
 	private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+	/** Crimson and warped: neither lit by lava nor caught by fire, as vanilla's nether planks and stems are not. */
+	private static boolean isNetherWood(String name) {
+		return name.startsWith("crimson") || name.startsWith("warped");
+	}
+
 	// Helper to create block settings with registry key
 	private static BlockBehaviour.Properties createSettings(String name) {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, name));
-		return BlockBehaviour.Properties.of()
+		BlockBehaviour.Properties properties = BlockBehaviour.Properties.of()
 			.setId(key)
 			// Solid because it is: a board nailed to the floor. Said outright because the game
 			// works it out from the size of the collision box otherwise, and a floor two pixels
@@ -41,8 +46,9 @@ public class Main implements ModInitializer {
 			// are wrong for something you have laid down and nailed.
 			.forceSolidOn()
 			.strength(2.0f, 3.0f)
-			.sound(SoundType.WOOD)
-			.ignitedByLava();
+			.sound(SoundType.WOOD);
+		// Lava lights wood that burns, as it does the overworld planks; the nether woods it does not.
+		return isNetherWood(name) ? properties : properties.ignitedByLava();
 	}
 
 	// Original woods
@@ -92,7 +98,7 @@ public class Main implements ModInitializer {
 
 		Registry.register(BuiltInRegistries.BLOCK, id, block);
 		// Burns like the planks it is cut from; the nether woods do not burn at all.
-		if (!name.startsWith("crimson") && !name.startsWith("warped")) {
+		if (!isNetherWood(name)) {
 			net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance().add(block, 5, 20);
 		}
 
