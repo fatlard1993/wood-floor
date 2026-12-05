@@ -30,6 +30,17 @@ public final class NetherFloorsDoNotBurn implements FabricClientGameTest {
 		netherLike(Main.WARPED_FLOOR, Blocks.WARPED_PLANKS);
 		netherLike(Main.CRIMSON_STEM_TOP_FLOOR, Blocks.CRIMSON_STEM);
 		netherLike(Main.WARPED_STEM_TOP_FLOOR, Blocks.WARPED_STEM);
+
+		// Each floor sounds like the wood it is cut from: vanilla's own block is the measure.
+		soundsLike(Main.OAK_FLOOR, Blocks.OAK_PLANKS);
+		soundsLike(Main.CRIMSON_FLOOR, Blocks.CRIMSON_PLANKS);
+		soundsLike(Main.WARPED_FLOOR, Blocks.WARPED_PLANKS);
+		soundsLike(Main.CRIMSON_STEM_TOP_FLOOR, Blocks.CRIMSON_STEM);
+		soundsLike(Main.WARPED_STEM_TOP_FLOOR, Blocks.WARPED_STEM);
+		soundsLike(Main.CHERRY_FLOOR, Blocks.CHERRY_PLANKS);
+		soundsLike(Main.CHERRY_LOG_TOP_FLOOR, Blocks.CHERRY_LOG);
+		soundsLike(Main.BAMBOO_FLOOR, Blocks.BAMBOO_PLANKS);
+		soundsLike(Main.BAMBOO_MOSAIC_FLOOR, Blocks.BAMBOO_MOSAIC);
 	}
 
 	/** Neither lit by lava nor burning, as the vanilla nether wood it is cut from is neither. */
@@ -37,6 +48,11 @@ public final class NetherFloorsDoNotBurn implements FabricClientGameTest {
 		check(!wood.defaultBlockState().ignitedByLava(), wood + " is lit by lava now: this test's premise has changed");
 		check(!floor.defaultBlockState().ignitedByLava(), floor + " is lit by lava, as " + wood + " is not");
 		check(burns(floor) == 0, floor + " burns at " + burns(floor) + ", as " + wood + " does not burn");
+	}
+
+	private static void soundsLike(Block floor, Block wood) {
+		check(floor.defaultBlockState().getSoundType() == wood.defaultBlockState().getSoundType(),
+			floor + " does not sound like " + wood);
 	}
 
 	private static int burns(Block block) {
