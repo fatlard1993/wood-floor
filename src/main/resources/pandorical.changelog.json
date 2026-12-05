@@ -4,6 +4,10 @@
     "Two pixels thick, so it reads as a floor rather than a slab."
   ],
   "versions": {
+    "3.1.9": [
+      "Logs through the mod's SLF4J logger, as the rest of the suite does, rather than printing to stdout.",
+      "A mod menu icon: cherry log-end, birch and dark oak floors laid across part of a stone block, their thin edges standing up off the bare corner."
+    ],
     "3.1.8": [
       "Describes itself in a fuller line: thin floors in every kind of wood, as planks or as the log's end grain."
     ],
