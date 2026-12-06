@@ -4,6 +4,11 @@
     "Two pixels thick, so it reads as a floor rather than a slab."
   ],
   "versions": {
+    "3.1.10": [
+      "Lava no longer sets the crimson and warped floors alight, as it does not their planks and stems.",
+      "The crimson, warped, cherry and bamboo floors sound like the woods they are cut from, not like oak.",
+      "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
+    ],
     "3.1.9": [
       "Logs through the mod's SLF4J logger, as the rest of the suite does, rather than printing to stdout.",
       "A mod menu icon: cherry log-end, birch and dark oak floors laid across part of a stone block, their thin edges standing up off the bare corner."
