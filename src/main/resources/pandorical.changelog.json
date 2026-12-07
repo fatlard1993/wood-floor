@@ -4,6 +4,9 @@
     "Two pixels thick, so it reads as a floor rather than a slab."
   ],
   "versions": {
+    "3.1.11": [
+      "The demo's guide is Carpenter as a villager, where npcd is installed."
+    ],
     "3.1.10": [
       "Lava no longer sets the crimson and warped floors alight, as it does not their planks and stems.",
       "The crimson, warped, cherry and bamboo floors sound like the woods they are cut from, not like oak.",
