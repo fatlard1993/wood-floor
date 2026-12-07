@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Carpenter", "disguise": "minecraft:villager" },
     "name": "Wood Floor",
     "icon": "wood-floor-justfatlard:oak_floor",
     "about": [
