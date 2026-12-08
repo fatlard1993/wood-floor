@@ -4,16 +4,15 @@ import justfatlard.pandorical.api.BlockRegistration;
 import justfatlard.pandorical.api.ItemRegistration;
 import justfatlard.pandorical.api.PandoricalApi;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -102,6 +101,14 @@ public class Main implements ModInitializer {
 	public static final WoodFloor CRIMSON_STEM_TOP_FLOOR = new WoodFloor(createSettings("crimson_stem_top_floor"));
 	public static final WoodFloor WARPED_STEM_TOP_FLOOR = new WoodFloor(createSettings("warped_stem_top_floor"));
 
+	private static Item floor(String name) {
+		return BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, name));
+	}
+
+	private static Item vanilla(String name) {
+		return BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace(name));
+	}
+
 	private static void register(String name, Block block){
 		Identifier id = Identifier.fromNamespaceAndPath(MOD_ID, name);
 
@@ -188,43 +195,19 @@ public class Main implements ModInitializer {
 			}
 		}
 
-		// Create creative tab
-		ResourceKey<CreativeModeTab> tabKey = ResourceKey.create(
-			Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(MOD_ID, "wood_floors"));
-		CreativeModeTab woodFloorGroup = FabricCreativeModeTab.builder()
-			.title(Component.literal("Wood Floors"))
-			.icon(() -> new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "oak_floor"))))
-			.displayItems((context, entries) -> {
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "oak_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "spruce_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "birch_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "jungle_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "acacia_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "dark_oak_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "mangrove_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "cherry_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "pale_oak_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "poplar_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "bamboo_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "bamboo_mosaic_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "crimson_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "warped_floor"))));
-				// Log top floors
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "oak_log_top_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "spruce_log_top_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "birch_log_top_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "jungle_log_top_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "acacia_log_top_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "dark_oak_log_top_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "mangrove_log_top_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "cherry_log_top_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "pale_oak_log_top_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "poplar_log_top_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "crimson_stem_top_floor"))));
-				entries.accept(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, "warped_stem_top_floor"))));
-			})
-			.build();
-		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, tabKey, woodFloorGroup);
+		// Each floor beside its own wood in Building Blocks: a plank floor after the slabs it is
+		// cut from, a log top floor after the wood's log blocks.
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(output -> {
+			for (String wood : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar"}) {
+				output.insertAfter(vanilla("stripped_" + wood + "_wood"), floor(wood + "_log_top_floor"));
+				output.insertAfter(vanilla(wood + "_slab"), floor(wood + "_floor"));
+			}
+			output.insertAfter(Items.BAMBOO_MOSAIC_SLAB, floor("bamboo_floor"), floor("bamboo_mosaic_floor"));
+			for (String stem : new String[] {"crimson", "warped"}) {
+				output.insertAfter(vanilla("stripped_" + stem + "_hyphae"), floor(stem + "_stem_top_floor"));
+				output.insertAfter(vanilla(stem + "_slab"), floor(stem + "_floor"));
+			}
+		});
 
 		LOGGER.info("Loaded wood-floor (server-side with Pandorical)");
 	}
