@@ -51,7 +51,7 @@ public final class NetherFloorsDoNotBurn implements FabricClientGameTest {
 	}
 
 	private static void soundsLike(Block floor, Block wood) {
-		check(floor.defaultBlockState().getSoundType() == wood.defaultBlockState().getSoundType(),
+		check(floor.defaultBlockState().getSounds().equals(wood.defaultBlockState().getSounds()),
 			floor + " does not sound like " + wood);
 	}
 

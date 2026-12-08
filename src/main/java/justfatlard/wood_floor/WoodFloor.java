@@ -84,7 +84,7 @@ public class WoodFloor extends Block implements SimpleWaterloggedBlock {
 			return existing.setValue(TYPE, SlabType.DOUBLE).setValue(WATERLOGGED, false);
 		}
 
-		boolean inWater = context.getLevel().getFluidState(pos).getType() == Fluids.WATER;
+		boolean inWater = context.getLevel().getFluidState(pos).isSourceOfType(Fluids.WATER);
 		BlockState placed = defaultBlockState().setValue(WATERLOGGED, inWater);
 
 		return fillsUpperHalf(context) ? placed.setValue(TYPE, SlabType.TOP) : placed;
@@ -128,7 +128,7 @@ public class WoodFloor extends Block implements SimpleWaterloggedBlock {
 	 */
 	@Override
 	public FluidState getFluidState(BlockState state) {
-		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
 	}
 
 	@Override

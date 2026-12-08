@@ -14,11 +14,12 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 public class Main implements ModInitializer {
 	public static final String MOD_ID = "wood-floor-justfatlard";
 	private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
@@ -29,12 +30,12 @@ public class Main implements ModInitializer {
 	}
 
 	/** The sound of the wood each floor is cut from, as vanilla gives its planks, stems and logs. */
-	private static SoundType soundOf(String name) {
-		if (name.contains("stem_top")) return SoundType.STEM;
-		if (isNetherWood(name)) return SoundType.NETHER_WOOD;
-		if (name.startsWith("cherry")) return SoundType.CHERRY_WOOD;
-		if (name.startsWith("bamboo")) return SoundType.BAMBOO_WOOD;
-		return SoundType.WOOD;
+	private static ResourceKey<BlockSoundSet> soundOf(String name) {
+		if (name.contains("stem_top")) return BlockSoundSets.STEM;
+		if (isNetherWood(name)) return BlockSoundSets.NETHER_WOOD;
+		if (name.startsWith("cherry")) return BlockSoundSets.CHERRY_WOOD;
+		if (name.startsWith("bamboo")) return BlockSoundSets.BAMBOO_WOOD;
+		return BlockSoundSets.WOOD;
 	}
 
 	// Helper to create block settings with registry key
