@@ -15,7 +15,7 @@ A Fabric mod that adds thin, decorative wooden flooring blocks in every vanilla 
 - Waterloggable, whichever half the board is in; placing a second board into a block displaces its water
 - Burns like the planks it is cut from; the Crimson and Warped floors, like their planks, do not
 - Mined fastest with an axe
-- Added to their own "Wood Floors" creative tab
+- In the Building Blocks creative tab beside their own wood: each plank floor after that wood's slabs, each log top floor after its log and wood blocks
 
 ### Available Floors
 
