@@ -4,6 +4,9 @@
     "Two pixels thick, so it reads as a floor rather than a slab."
   ],
   "versions": {
+    "3.1.12": [
+      "The floors are in the Building Blocks tab beside their own wood, plank floors after its slab and log top floors after its stripped wood, in place of a tab of their own."
+    ],
     "3.1.11": [
       "The demo's guide is Carpenter as a villager, where npcd is installed."
     ],
