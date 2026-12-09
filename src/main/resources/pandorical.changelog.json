@@ -4,6 +4,9 @@
     "Two pixels thick, so it reads as a floor rather than a slab."
   ],
   "versions": {
+    "3.1.13": [
+      "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+    ],
     "3.1.12": [
       "The floors are in the Building Blocks tab beside their own wood, plank floors after its slab and log top floors after its stripped wood, in place of a tab of their own."
     ],
