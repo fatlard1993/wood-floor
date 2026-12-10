@@ -10,7 +10,8 @@
 		"fabric-client-gametest": [
 			"justfatlard.wood_floor.gametest.SmokeTest",
 			"justfatlard.wood_floor.gametest.NetherFloorsDoNotBurn",
-			"justfatlard.wood_floor.gametest.CreativeTabPlacing"
+			"justfatlard.wood_floor.gametest.CreativeTabPlacing",
+			"justfatlard.wood_floor.gametest.StandInsSoundAlike"
 		]
 	},
 	"depends": {
