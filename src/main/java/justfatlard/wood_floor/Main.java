@@ -38,6 +38,19 @@ public class Main implements ModInitializer {
 		return BlockSoundSets.WOOD;
 	}
 
+	/**
+	 * The vanilla block a floor's client stand-in copies: its own wood's planks, or its stem for a
+	 * nether stem top. The stand-in's sound is what its own player hears stepping on it and
+	 * breaking it, so an oak stand-in for every floor made cherry, bamboo and the nether woods
+	 * sound like oak to the one walking on them while everyone else heard the right wood.
+	 */
+	private static String standIn(String name) {
+		if (name.contains("stem_top")) return "minecraft:" + name.replace("_top_floor", "");
+		if (name.equals("bamboo_mosaic_floor")) return "minecraft:bamboo_mosaic";
+		String wood = name.replace("_log_top_floor", "").replace("_floor", "");
+		return "minecraft:" + wood + "_planks";
+	}
+
 	// Helper to create block settings with registry key
 	private static BlockBehaviour.Properties createSettings(String name) {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, name));
@@ -183,13 +196,13 @@ public class Main implements ModInitializer {
 				"pale_oak_log_top_floor", "poplar_log_top_floor", "crimson_stem_top_floor", "warped_stem_top_floor"
 			};
 			for (String name : allFloors) {
-				// Planks, because that is what these are: 2.0/3.0 and a wooden sound, matching
-				// createSettings above. Without a base block the client's stand-in is built from
-				// bare Properties.of() - hardness zero - so it predicts an instant break the
-				// server then refuses, and every wooden floor took the server's full two seconds
+				// Planks, because that is what these are: 2.0/3.0 and the wood's own sound, matching
+				// createSettings above (see standIn). Without a base block the client's stand-in is
+				// built from bare Properties.of() - hardness zero - so it predicts an instant break
+				// the server then refuses, and every wooden floor took the server's full two seconds
 				// while the crack overlay and block-tip's bar disagreed about how far along it was.
 				PandoricalApi.content().registerBlock(MOD_ID + ":" + name, new BlockRegistration()
-					.baseBlock("minecraft:oak_planks")
+					.baseBlock(standIn(name))
 					.model(MOD_ID + ":block/" + name));
 				PandoricalApi.content().registerItem(MOD_ID + ":" + name, new ItemRegistration()
 					.model(MOD_ID + ":item/" + name));
