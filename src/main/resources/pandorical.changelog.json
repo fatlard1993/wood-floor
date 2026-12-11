@@ -4,6 +4,9 @@
     "Two pixels thick, so it reads as a floor rather than a slab."
   ],
   "versions": {
+    "3.1.14": [
+      "A cherry, bamboo, crimson or warped floor sounds of its own wood to the player walking on it too, where their own steps and breaks sounded of oak."
+    ],
     "3.1.13": [
       "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
     ],
