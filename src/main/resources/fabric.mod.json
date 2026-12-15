@@ -8,7 +8,8 @@
     "justfatlard"
   ],
   "contact": {
-    "sources": "https://github.com/fatlard1993/wood-floor"
+    "sources": "https://github.com/fatlard1993/wood-floor",
+    "issues": "https://github.com/fatlard1993/wood-floor/issues"
   },
   "license": "MIT",
   "icon": "assets/wood-floor-justfatlard/icon.png",
