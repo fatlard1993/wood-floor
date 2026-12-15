@@ -1,8 +1,9 @@
 {
   "overview": [
-    "Thin wooden flooring in every wood the game has, both plank boards and log-end boards that show the end grain.",
+    "Thin wooden flooring in every wood the game has, both plank floors and log top floors that show the end grain.",
     "Two pixels thick, so it reads as a floor rather than a slab."
   ],
+  "group": "Building",
   "versions": {
     "3.1.14": [
       "A cherry, bamboo, crimson or warped floor sounds of its own wood to the player walking on it too, where their own steps and breaks sounded of oak."
