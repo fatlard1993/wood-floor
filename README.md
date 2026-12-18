@@ -4,7 +4,7 @@
 
 Floors two pixels thick, in every wood the game has, as plank boards or as a log top floor that shows the log's end grain. Lay one on the floor or against the ceiling, or both in one block.
 
-![Four floors laid side by side: plank floors and log top floors in light and dark woods](img.png)
+![Four plank floors laid in a square on grass, each two pixels thick: a pale wood, crimson, bamboo mosaic and a dark wood](screenshots/floors.jpg)
 
 ## Features
 
