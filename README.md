@@ -1,6 +1,6 @@
 # Wood Floor
 
-<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/wood-floor"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/wood-floor"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Get it on ender index"></a>
 
 Floors two pixels thick, in every wood the game has, as plank boards or as a log top floor that shows the log's end grain. Lay one on the floor or against the ceiling, or both in one block.
 
